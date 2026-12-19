@@ -49,6 +49,12 @@ async function shortId($: Engine, requestId: string): Promise<string | undefined
   return idByMessage.get(message)
 }
 
+// Another copy of this module (the standalone message-ref plugin next to OMC, or a reload) may have
+// tagged the row already: then the tag is in what next(e) drew.
+function hasTag(row: unknown, id: string): boolean {
+  try { return JSON.stringify(row).includes(`"#${id}"`); } catch { return false; }
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
@@ -73,13 +79,13 @@ export const register: Register = on => {
     const row = await next(e)
     if (e.props.isSummary || !e.props.text.trim()) return row
     const id = await shortId($, e.requestId)
-    if (id === undefined) return row
+    if (id === undefined || hasTag(row, id)) return row
     const { Box, Text } = $.ui.resolve(e)
 
     return (
       <Box flexDirection="column">
         {row}
-        <Text dimColor>#{id}</Text>
+        <Text dimColor>{`#${id}`}</Text>
       </Box>
     )
   })
