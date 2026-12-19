@@ -82,11 +82,16 @@ Claude  For the Redis plan, give guest sessions a 30-minute sliding TTL ...
 
 Without the plugin, the last prompt would be the whole Redis answer pasted back with `>` in front of it. With it, the prompt is 8 characters of ID, and the model is told in one line which reply you mean. If that reply had been compacted away, its text would come back instead.
 
-## Show IDs in the desktop app
+## What it runs and reads
 
-<!-- DESKTOP-MOD: placeholder. A desktop mod that shows each reply's ID next to it is being built separately. Link and install steps go here. -->
+- Runs `node scripts/message-ref.mjs` on each prompt (one Node script, no dependencies).
+- Reads the session transcript that Claude Code passes as `transcript_path`, and only when the prompt is `#?` or contains an ID. Every other prompt returns at once without opening the file.
+- Reads `~/.claude/message-ref.json` (or under `$CLAUDE_CONFIG_DIR`) if it exists, for the off switch.
+- No network access. Writes no files.
 
-_Coming soon: a Claude desktop mod that shows each reply's ID beside it, so you don't need `#?`._
+## Showing IDs next to each reply
+
+A hook cannot draw anything in the chat, so the IDs are listed with `#?`. Showing them beside each reply needs Claude Code itself, which [anthropics/claude-code#118765](https://github.com/anthropics/claude-code/issues/118765) asks for.
 
 ## Turn it off
 
