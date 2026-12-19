@@ -65,6 +65,23 @@ The build fails because `tsconfig.json` sets `module: commonjs` while two files 
 
 This output is from a real run of the hook on a sample transcript.
 
+### In a normal conversation
+
+You rarely need `#?`. Most of the time you answer something from a few turns back:
+
+```text
+You     How should we store sessions, Redis or Postgres?
+Claude  Redis fits better here: you need TTL per key, pub/sub for invalidation, ...
+        (four more turns about the login page)
+You     #?
+        #8b41d07  Redis fits better here: you need TTL per key, pub/sub for ...
+        #c7e05b3  The login form posts to /api/session and ...
+You     #8b41d07 go with that. What TTL for guest users?
+Claude  For the Redis plan, give guest sessions a 30-minute sliding TTL ...
+```
+
+Without the plugin, the last prompt would be the whole Redis answer pasted back with `>` in front of it. With it, the prompt is 8 characters of ID, and the model is told in one line which reply you mean. If that reply had been compacted away, its text would come back instead.
+
 ## Show IDs in the desktop app
 
 <!-- DESKTOP-MOD: placeholder. A desktop mod that shows each reply's ID next to it is being built separately. Link and install steps go here. -->
