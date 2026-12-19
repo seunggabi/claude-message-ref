@@ -43,7 +43,7 @@ async function shortId($: Engine, requestId: string): Promise<string | undefined
     retryPending = true
     $.clock.after(RETRY_MS + 500, async () => {
       retryPending = false
-      if (await shortId($, requestId)) $.ui.invalidate()
+      if (await shortId($, requestId)) $.ui.invalidate('ui.render')
     })
   }
   return idByMessage.get(message)
