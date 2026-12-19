@@ -26,9 +26,9 @@ writeFileSync(transcript, [
   reply('cccc3333-2000-0000-0000-000000000000', 'Twin two.'),
 ].join('\n'));
 
-function run(prompt, env = {}) {
+function run(prompt, env = {}, path = transcript) {
   const res = spawnSync(process.execPath, [SCRIPT], {
-    input: JSON.stringify({ prompt, transcript_path: transcript }),
+    input: JSON.stringify({ prompt, transcript_path: path }),
     env: { ...process.env, CLAUDE_CONFIG_DIR: tmp('message-ref-config-'), MESSAGE_REF_DISABLE: '', ...env },
     encoding: 'utf-8',
   });
@@ -64,6 +64,12 @@ test('#ffffff, issue numbers and in-word refs are ignored', () => {
   assert.deepEqual(run('color #ffffff'), PASS);
   assert.deepEqual(run('see #1234567'), PASS);
   assert.deepEqual(run('x#bbbb222'), PASS);
+});
+
+test('transcripts written with spaces around the colons still parse', () => {
+  const spaced = join(tmp('message-ref-spaced-'), 'session.jsonl');
+  writeFileSync(spaced, [user('q'), reply('dddd4444-0000-0000-0000-000000000000', 'Spaced answer.')].map(line => line.replace(/":/g, '": ')).join('\n'));
+  assert.match(run('#?', {}, spaced).reason, /#dddd444 {2}Spaced answer\./);
 });
 
 test('off switches', () => {
