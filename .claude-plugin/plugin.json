@@ -1,0 +1,11 @@
+{
+  "name": "message-ref",
+  "displayName": "Message Ref",
+  "version": "0.1.0",
+  "description": "Refer to an earlier Claude reply by a short ID (#a3f9c21) instead of pasting its text back. #? lists the IDs.",
+  "author": { "name": "seunggabi", "url": "https://github.com/seunggabi" },
+  "homepage": "https://github.com/seunggabi/claude-message-ref",
+  "repository": "https://github.com/seunggabi/claude-message-ref",
+  "license": "MIT",
+  "keywords": ["hooks", "context", "tokens", "compaction", "reference"]
+}

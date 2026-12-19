@@ -1,0 +1,12 @@
+{
+  "name": "seunggabi",
+  "description": "Claude Code plugins by seunggabi",
+  "owner": { "name": "seunggabi", "url": "https://github.com/seunggabi" },
+  "plugins": [
+    {
+      "name": "message-ref",
+      "source": "./",
+      "description": "Refer to an earlier Claude reply by a short ID instead of pasting its text back."
+    }
+  ]
+}
