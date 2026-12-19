@@ -87,11 +87,24 @@ Without the plugin, the last prompt would be the whole Redis answer pasted back 
 - Runs `node scripts/message-ref.mjs` on each prompt (one Node script, no dependencies).
 - Reads the session transcript that Claude Code passes as `transcript_path`, and only when the prompt is `#?` or contains an ID. Every other prompt returns at once without opening the file.
 - Reads `~/.claude/message-ref.json` (or under `$CLAUDE_CONFIG_DIR`) if it exists, for the off switch.
+- The UI module reads the end (last 4 MB) of the same transcript to match each reply on screen to its ID.
 - No network access. Writes no files.
 
 ## Showing IDs next to each reply
 
-A hook cannot draw anything in the chat, so the IDs are listed with `#?`. Showing them beside each reply needs Claude Code itself, which [anthropics/claude-code#118765](https://github.com/anthropics/claude-code/issues/118765) asks for.
+In the Claude desktop app and in the terminal, the plugin also loads a small UI module (`hooks/register.tsx`) that adds:
+
+- a dim `#xxxxxxx` under each reply, so you can read the ID off the screen instead of running `#?`;
+- **Reply to this (#xxxxxxx)** in the desktop app's right-click menu on a reply, which puts the ID in the prompt box;
+- `/msg-id`, which puts the ID of the last reply in the prompt box.
+
+```text
+Claude  Redis fits better here: you need TTL per key, pub/sub for invalidation, ...
+        #8b41d07
+You     (right-click the reply, Reply to this) #8b41d07 go with that. What TTL for guest users?
+```
+
+A reply that is still streaming gets its ID a couple of seconds after it lands in the transcript.
 
 ## Turn it off
 

@@ -1,4 +1,7 @@
 {
+  "modules": [
+    "./register.tsx"
+  ],
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -6,7 +9,9 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/message-ref.mjs"],
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/message-ref.mjs"
+            ],
             "timeout": 5
           }
         ]
