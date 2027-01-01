@@ -1,4 +1,4 @@
-import type { Engine, Register } from 'claude-code'
+import type { EngineInterface, Register } from 'claude-code'
 
 // A reply row's requestId is the API message id plus a block suffix
 // ("msg_011Ci...-t0"), not the transcript uuid that #<id> refers to. The
@@ -12,7 +12,7 @@ let lastRead = 0
 let retryPending = false
 
 // Reads the end of the transcript again when a row's message is not mapped yet, at most every RETRY_MS.
-async function shortId($: Engine, requestId: string): Promise<string | undefined> {
+async function shortId($: EngineInterface, requestId: string): Promise<string | undefined> {
   const message = ROW_ID.exec(requestId)?.[1]
   if (!message) return undefined
   const known = idByMessage.get(message)
